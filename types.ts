@@ -1,3 +1,4 @@
+
 export enum GamePhase {
   INTRO = 'INTRO',
   PLAYING = 'PLAYING',
@@ -17,12 +18,14 @@ export interface StoryState {
   location: string;
   inventory: string[];
   narrativeHistory: StorySegment[];
+  bgmMood: string; // Current background music track
 }
 
 export interface StorySegment {
   text: string;
   options: string[];
   imageUrl?: string;
+  bgmMood?: string; // Optional update to BGM
 }
 
 export interface ChatMessage {

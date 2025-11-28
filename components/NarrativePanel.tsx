@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef } from 'react';
 import { StorySegment } from '../types';
 
@@ -14,24 +15,39 @@ const NarrativePanel: React.FC<NarrativePanelProps> = ({ history, isGenerating }
   }, [history, isGenerating]);
 
   return (
-    <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-paper/80 backdrop-blur-sm border-r border-stone-300">
+    <div className="flex-1 overflow-y-auto p-6 space-y-8 bg-[#f4f1ea] border-r border-[#8b5a2b] shadow-inner bg-[url('https://www.transparenttextures.com/patterns/rice-paper-2.png')]">
       {history.map((segment, index) => (
-        <div key={index} className={`prose prose-stone max-w-none ${index === history.length - 1 ? 'animate-fade-in' : 'opacity-80'}`}>
-          <p className="text-lg leading-relaxed text-ink whitespace-pre-wrap">{segment.text}</p>
+        <div key={index} className={`relative p-4 rounded-sm ${index === history.length - 1 ? 'animate-fade-in' : 'opacity-90'}`}>
+          {/* Decorative frame corners */}
+          <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#8b5a2b]" />
+          <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-[#8b5a2b]" />
+          <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-[#8b5a2b]" />
+          <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[#8b5a2b]" />
+
+          <p className="text-lg leading-loose text-[#2c1810] whitespace-pre-wrap font-serif font-medium">{segment.text}</p>
+          
           {segment.imageUrl && (
-            <div className="mt-4 rounded-lg overflow-hidden border-4 border-double border-stone-400 shadow-lg">
-              <img src={segment.imageUrl} alt="Scene visualization" className="w-full h-auto object-cover" />
+            <div className="mt-6 flex justify-center">
+              <div className="relative p-1 bg-stone-800 shadow-2xl transform rotate-1 hover:rotate-0 transition-transform duration-500">
+                <img 
+                  src={segment.imageUrl} 
+                  alt="场景" 
+                  className="max-w-md w-full h-auto object-cover border border-stone-600" 
+                  style={{ 
+                    imageRendering: 'pixelated',
+                    filter: 'contrast(1.2) sepia(0.2) brightness(0.9)'
+                  }}
+                />
+              </div>
             </div>
           )}
         </div>
       ))}
       
       {isGenerating && (
-        <div className="flex items-center space-x-2 text-cinnabar italic">
-          <div className="w-2 h-2 bg-cinnabar rounded-full animate-bounce" />
-          <div className="w-2 h-2 bg-cinnabar rounded-full animate-bounce delay-75" />
-          <div className="w-2 h-2 bg-cinnabar rounded-full animate-bounce delay-150" />
-          <span>命运流转中...</span>
+        <div className="flex items-center justify-center space-x-3 py-4 text-[#c44238]">
+          <span className="animate-spin text-xl">☯</span>
+          <span className="font-serif italic">命运流转中...</span>
         </div>
       )}
       <div ref={bottomRef} />
